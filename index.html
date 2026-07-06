@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Laghu PDF is a private browser-only PDF compressor by ANB Solutions Inc."
+    />
+    <title>Laghu PDF</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <img
+          class="brand-logo"
+          src="/anb-solutions-logo.png"
+          alt="ANB Solutions Inc"
+        />
+        <div class="brand-copy">
+          <h1>Laghu PDF</h1>
+          <p>by ANB Solutions Inc / Browser-only / PDF in, PDF out / no uploads</p>
+        </div>
+        <div class="privacy-badge">Local</div>
+      </header>
+
+      <main class="workspace">
+        <section class="panel intake-panel" aria-labelledby="file-heading">
+          <div class="panel-heading">
+            <h2 id="file-heading">Document</h2>
+            <span id="fileType">PDF, JPG, PNG, WebP</span>
+          </div>
+
+          <label class="drop-zone" id="dropZone">
+            <input
+              id="fileInput"
+              type="file"
+              accept="application/pdf,image/jpeg,image/png,image/webp,.pdf"
+            />
+            <span class="drop-symbol" aria-hidden="true">PDF</span>
+            <span class="drop-title">Choose PDF document</span>
+            <span class="drop-meta">or drop it here</span>
+          </label>
+
+          <div class="preview-shell" id="previewShell">
+            <img id="previewImage" alt="Selected document preview" />
+            <div class="empty-preview" id="emptyPreview">No document selected</div>
+          </div>
+
+          <dl class="file-stats" aria-label="File details">
+            <div>
+              <dt>Original</dt>
+              <dd id="originalSize">-</dd>
+            </div>
+            <div>
+              <dt>Dimensions</dt>
+              <dd id="originalDimensions">-</dd>
+            </div>
+            <div>
+              <dt>Output</dt>
+              <dd id="outputSize">-</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="panel controls-panel" aria-labelledby="settings-heading">
+          <div class="panel-heading">
+            <h2 id="settings-heading">Settings</h2>
+            <span id="targetBadge">Target 0.95 MB</span>
+          </div>
+
+          <div class="controls-grid">
+            <label class="field">
+              <span>Target size</span>
+              <span class="inline-control">
+                <input
+                  id="targetSize"
+                  type="number"
+                  min="0.05"
+                  max="10"
+                  step="0.05"
+                  value="0.95"
+                />
+                <span>MB</span>
+              </span>
+            </label>
+
+            <label class="field">
+              <span>Max JPEG quality</span>
+              <span class="range-row">
+                <input id="quality" type="range" min="35" max="95" value="84" />
+                <output id="qualityValue" for="quality">84%</output>
+              </span>
+            </label>
+
+            <label class="field">
+              <span>Max render side</span>
+              <span class="range-row">
+                <input
+                  id="maxSide"
+                  type="range"
+                  min="500"
+                  max="3000"
+                  step="50"
+                  value="1600"
+                />
+                <output id="maxSideValue" for="maxSide">1600 px</output>
+              </span>
+            </label>
+
+            <fieldset class="field option-set page-options">
+              <legend>Output page</legend>
+              <div class="segmented" role="radiogroup" aria-label="PDF page">
+                <label>
+                  <input type="radio" name="pageMode" value="original" checked />
+                  <span>Original</span>
+                </label>
+                <label>
+                  <input type="radio" name="pageMode" value="photo" />
+                  <span>Image</span>
+                </label>
+                <label>
+                  <input type="radio" name="pageMode" value="passport" />
+                  <span>2x2</span>
+                </label>
+                <label>
+                  <input type="radio" name="pageMode" value="letter" />
+                  <span>Letter</span>
+                </label>
+                <label>
+                  <input type="radio" name="pageMode" value="a4" />
+                  <span>A4</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <label class="field">
+              <span>Margin</span>
+              <span class="range-row">
+                <input
+                  id="pageMargin"
+                  type="range"
+                  min="0"
+                  max="72"
+                  step="3"
+                  value="18"
+                />
+                <output id="marginValue" for="pageMargin">18 pt</output>
+              </span>
+            </label>
+
+            <fieldset class="field option-set fit-options">
+              <legend>Page fit</legend>
+              <div class="segmented" role="radiogroup" aria-label="Page fit">
+                <label>
+                  <input type="radio" name="fitMode" value="contain" checked />
+                  <span>Contain</span>
+                </label>
+                <label>
+                  <input type="radio" name="fitMode" value="cover" />
+                  <span>Cover</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="toggle-row">
+            <label>
+              <input id="autoFit" type="checkbox" checked />
+              <span>Auto-fit under target</span>
+            </label>
+            <label>
+              <input id="squareCrop" type="checkbox" />
+              <span>Square crop images</span>
+            </label>
+            <label>
+              <input id="grayscale" type="checkbox" />
+              <span>Grayscale</span>
+            </label>
+            <label>
+              <input id="clearAfterDownload" type="checkbox" />
+              <span>Clear after download</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel output-panel" aria-labelledby="output-heading">
+          <div class="panel-heading">
+            <h2 id="output-heading">Export</h2>
+            <span id="resultBadge">Waiting</span>
+          </div>
+
+          <div class="meter-block">
+            <div class="meter-labels">
+              <span id="meterLeft">0 MB</span>
+              <span id="meterRight">0.95 MB</span>
+            </div>
+            <progress id="sizeMeter" max="1" value="0"></progress>
+          </div>
+
+          <div class="result-details">
+            <div>
+              <span>Quality</span>
+              <strong id="finalQuality">-</strong>
+            </div>
+            <div>
+              <span>Image size</span>
+              <strong id="finalDimensions">-</strong>
+            </div>
+            <div>
+              <span>Page</span>
+              <strong id="finalPage">-</strong>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button class="primary" id="compressButton" type="button">
+              Compress PDF
+            </button>
+            <button id="downloadButton" type="button" disabled>Download</button>
+            <button id="clearButton" type="button">Clear</button>
+          </div>
+
+          <p class="status-line" id="statusLine" aria-live="polite">
+            Choose a PDF to begin.
+          </p>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
